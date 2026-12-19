@@ -1,0 +1,47 @@
+html{--paper:#fff;--ink:#242142;--mist:#f4f4fb;--rim:#e6e5f2;--accent:#694bdc;--soft:#706e8c}
+html.dark{--paper:#19192a;--ink:#f5f3ff;--mist:#0e0e1a;--rim:#302f45;--accent:#b79aff;--soft:#b3aecb}
+body,#root{background:var(--mist)!important;color:var(--ink);font-family:system-ui,"Microsoft Yahei",sans-serif}
+#root header{background:radial-gradient(ellipse at 80% 0,#423277,transparent 55%),#19182e!important;color:#fcfaff;border:0;padding:24px 5% 0;overflow:visible}
+#root header nav,#root .max-w-5xl{width:100%;max-width:1240px}
+#root header nav>img{display:none}
+#root header nav a:has(img){font-weight:700;font-size:20px;letter-spacing:1px;gap:8px;padding:0}
+#root header nav a:has(img):after{content:'NAIWA';font:600 11px system-ui;letter-spacing:3px;color:#c4b7f1;margin-left:4px}
+#root header a img{height:38px;width:38px}
+#root header a,#root header button{background:none;color:#fff;opacity:1}
+#root header nav>div.mt-4.ml-4{margin:24px 0 6px}
+#root header nav>div.mt-4.ml-4 section{flex-direction:row;align-items:center;gap:18px}
+#root header nav>div.mt-4.ml-4 p{color:#dfd9fc}
+#root nav li a{font-weight:500;color:#c1bed7;padding:0 17px;height:46px;border:0}
+#root nav li a:hover,#root nav li a[aria-current=page],#root nav li a[class*="border-b-"]{color:white;background:#ffffff14;border-radius:10px 10px 0 0;box-shadow:inset 0 -3px #b79aff}
+#root .max-w-5xl{padding:24px 0;width:92%}
+#root .max-w-7xl{padding:0}
+#root h1{font-weight:680;font-size:26px;letter-spacing:.4px}
+#root .max-w-7xl h1:before{content:'NAIWA   /   CONSOLE';display:block;font:650 10px system-ui;color:var(--accent);letter-spacing:2px;margin-bottom:6px}
+#root button,#root input{border-radius:10px}
+#root button[class*="bg-blue"],#root button.bg-primary{background:#6e50dc;color:#fff}
+#root .rounded-md.border.overflow-x-auto{border-radius:18px;background:var(--paper);border-color:var(--rim);box-shadow:0 14px 45px #26144408}
+#root th{background:var(--paper);color:var(--soft);font-size:13px;height:56px;white-space:nowrap}
+#root td,#root th{padding:16px 13px;border-color:var(--rim)}
+#root td{height:76px}#root tbody tr:hover{background:#9673ff0a}
+#root footer{color:var(--soft);padding:30px 0}
+.signin #root{background:radial-gradient(ellipse at 30% 42%,#5841a54a,transparent 60%),#10101f!important}
+.signin #root header{background:none!important}
+.signin #root header nav>div{display:none}
+.signin #root footer{color:#aaa5be}
+.signin #root .max-w-5xl{margin:auto;width:min(900px,91%);padding:32px 0}
+.signin #root div:has(>form.space-y-8){display:grid;grid-template-columns:1fr 1fr;margin:0;max-width:none;border-radius:28px;overflow:hidden;background:var(--paper);box-shadow:0 32px 90px #07061659}
+.welcome{padding:44px 40px;color:white;background:url('/signal.svg') no-repeat center bottom/100% auto,linear-gradient(155deg,#413475,#211c46 70%);grid-row:1/4;min-height:476px}
+.welcome small{color:#cdc4ff;font:600 11px system-ui;letter-spacing:3px}
+#root .welcome h1{font-size:36px;margin:18px 0 6px;line-height:1.2;letter-spacing:2px}
+.welcome p{color:#ddd6ff;font-size:15px;letter-spacing:3px}
+.signin #root form{padding:54px 52px 24px;align-self:center}
+.signin #root form:before{content:'管理员登录';display:block;font-weight:680;font-size:26px;margin-bottom:28px}
+.signin #root form input{background:var(--mist);border:1px solid var(--rim);height:48px;padding-left:16px}
+.signin #root form>button{background:#6e4edb;color:white;height:48px;font-size:16px;box-shadow:0 6px 18px #6745db24}
+.signin #root form>button:hover{background:#805ef1}
+.signin #root form+div{padding:0 52px 25px;margin:0}
+@media(max-width:740px){#root header nav a:has(img):after{display:none}#root header nav a:has(img){font-size:17px;gap:3px}#root header a img{width:30px;height:30px}#root header{padding:18px 4% 0}
+.signin #root div:has(>form.space-y-8){display:block;border-radius:21px}.welcome{min-height:140px;padding:25px 22px;background-size:45% auto,cover;background-position:110% center,center}#root .welcome h1{font-size:26px;margin:10px 0 4px}.welcome p{font-size:12px}.welcome small{font-size:9px;letter-spacing:1px}.signin #root form{padding:28px 25px}.signin #root form:before{font-size:21px;margin-bottom:20px}.signin #root form>div{margin-top:18px}.signin #root form+div{padding:0 24px 10px}
+#root nav li a{padding:0 10px;white-space:nowrap}#root header nav>div.list-none{max-width:100%;overflow-x:auto}#root .max-w-5xl{padding:12px 0}}
+#root header nav a:has(img){color:white!important;font-size:0!important}#root header nav a:has(img):after{content:"奶娃探针";font:700 20px system-ui;color:white;letter-spacing:1px;display:block}#root header nav a:has(img)>:not(img){display:none}#root header nav a:has(img) img{display:block}
+#root header nav a:has(img) img{content:url("/mark.svg?v=naiwa3")!important}#root header button:has(.rounded-full) .rounded-full{background:center/cover url("/mark.svg?v=naiwa3")}

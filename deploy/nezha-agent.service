@@ -1,0 +1,15 @@
+[Unit]
+Description=Nezha Local Agent
+After=network-online.target nezha-dashboard.service
+[Service]
+User=nzagent
+WorkingDirectory=/opt/nezha
+ExecStart=/opt/nezha/agent -c /opt/nezha/agent.yml
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target

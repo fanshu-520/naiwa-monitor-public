@@ -1,0 +1,14 @@
+[Unit]
+Description=Naiwa home metrics gRPC endpoint
+After=nezha-dashboard.service
+[Service]
+DynamicUser=true
+EnvironmentFile=/opt/nezha/home.env
+WorkingDirectory=/opt/nezha
+ExecStart=/opt/nezha/caddy run --adapter caddyfile --config /opt/nezha/HomeCaddyfile
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

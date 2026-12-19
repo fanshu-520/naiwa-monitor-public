@@ -1,0 +1,10 @@
+[Unit]
+Description=Check stale Naiwa dashboard records every six hours
+
+[Timer]
+OnCalendar=*-*-* 00,06,12,18:00:00 Asia/Hong_Kong
+AccuracySec=15s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

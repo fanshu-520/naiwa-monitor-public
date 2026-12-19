@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>奶娃探针 · 节点概览</title>
+<link rel="stylesheet" href="/orbit.css?v=privacy1"><link rel="stylesheet" href="/skin.css?v=portal1"><link rel="icon" href="/mark.svg?v=public1">
+<header><div class="wrap flex">
+<div class="brand"><img src="/mark.svg?v=public1" alt="">奶娃探针</div>
+<div class="spacer"></div><span id="time"></span><button id="mode" title="切换明暗模式"></button><a class="portal" href="https://example.com/" aria-label="返回奶娃导航站" title="返回奶娃导航站" referrerpolicy="no-referrer"><img width="25" height="25" src="/portal.svg" alt="">导航站<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a id="login" href="/dashboard/">管理后台 ↗</a>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<canvas id="map"></canvas>
+<div class="summary"><div class="flex"><h1>节点概览</h1><span id="status">正在连接</span></div>
+<div id="stats"></div></div>
+</section>
+<div class="controls flex"><h2>节点列表</h2><span id="count"></span><div class="spacer"></div>
+<label id="search"><input id="q" placeholder="搜索节点、厂商或地区" aria-label="搜索节点"></label>
+<div class="sel"><select id="filter" aria-label="节点状态"><option value="all">全部状态</option><option value="on">在线</option><option value="off">离线</option></select></div>
+<div class="switch"><button id="grid" title="卡片视图"></button><button id="list" title="列表视图"></button></div></div>
+<section id="categories" aria-label="节点分类"></section><div id="cards"></div>
+<footer class="flex">奶娃探针 · NAIWA<div class="spacer"></div><a href="https://example.com/" referrerpolicy="no-referrer">返回导航站 ↗</a><a href="https://github.com/nezhahq/nezha" target="_blank" rel="noopener">GitHub</a><a href="https://db-ip.com/" target="_blank" rel="noopener noreferrer">IP 数据来自 DB-IP</a><a href="/credits.txt">开源许可</a></footer>
+</main>
+<dialog><div class="flex"><h2 id="title"></h2><div class="spacer"></div><button id="close" aria-label="关闭">✕</button></div><div id="content"></div></dialog>
+<script src="/geo.js?v=flags790"></script><script src="/orbit.js?v=visibility1"></script></html>

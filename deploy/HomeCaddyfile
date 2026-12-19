@@ -1,0 +1,27 @@
+{
+ admin off
+ auto_https off
+ servers {
+  protocols h1 h2c
+ }
+}
+:18181 {
+ bind 127.0.0.1
+ @agent {
+  method POST
+  path /proto.NezhaService/ReportSystemState /proto.NezhaService/ReportSystemInfo /proto.NezhaService/ReportSystemInfo2 /proto.NezhaService/ReportGeoIP /proto.NezhaService/RequestTask
+  header Client-Secret {$HOME_KEY}
+  header Client-Uuid {$HOME_UUID}
+ }
+ handle @agent {
+  reverse_proxy h2c://127.0.0.1:8008 {
+   header_up Client-Secret {$UPSTREAM_KEY}
+   header_up Client_secret {$UPSTREAM_KEY}
+   header_up Client-Uuid {$HOME_UUID}
+   header_up Client_uuid {$HOME_UUID}
+  }
+ }
+ handle {
+  respond 403
+ }
+}

@@ -1,0 +1,88 @@
+{
+	admin off
+	auto_https off
+}
+http://127.0.0.1:18080, http://monitor.example.com:18080 {
+	bind 127.0.0.1
+	@local host 127.0.0.1
+	request_header @local Cf-Connecting-Ip 127.0.0.1
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' wss://monitor.example.com ws://127.0.0.1:18080; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'"
+		-Server
+	}
+	@public host monitor.example.com
+	header @public Strict-Transport-Security "max-age=15552000"
+	@sensitive path /api/* /dashboard /dashboard/* /probe/v1/*
+	header @sensitive Cache-Control "private, no-store"
+	@block {
+		host monitor.example.com
+		path_regexp blocked (?i)^/(mcp|swagger|api/v1/(ws/)?(terminal|file|server/config|force-update|nat|backup))(/|$)
+	}
+	@static path /portal.svg /flags/4x3/*.svg / /index.html /geo.js /orbit.js /orbit.css /credits.txt /skin.css /signal.svg /control.css /control.js /mark.svg
+	@dash {
+		path /dashboard /dashboard/*
+		not path /dashboard/assets/* /dashboard/logo.svg /dashboard/animated-man.webp
+		header Accept *text/html*
+	}
+	@icon path /favicon.ico /dashboard/logo.svg /dashboard/favicon.ico
+	route {
+		root * /opt/nezha/web
+		@noNat path_regexp noNat (?i)^/(dashboard/(nat|ddns)|api/v1/(batch-delete/)?(nat|ddns))(/|$)
+		respond @noNat 404
+		respond @block 403
+		respond /proto.NezhaService/* 404
+		handle /live.json {
+			header Cache-Control "no-store"
+			root * /run/naiwa-public
+			file_server
+		}
+		@join path /dashboard/naiwa/plans /dashboard/naiwa/issue /dashboard/naiwa/list /dashboard/naiwa/revoke /probe/v1/claim /probe/v1/push
+		handle @join {
+			request_body {
+				max_size 4KB
+			}
+			reverse_proxy 127.0.0.1:18183 {
+				header_up X-Naiwa-IP {http.request.header.Cf-Connecting-Ip}
+			}
+		}
+		@tools path /probe/files/upgrade.sh /probe/files/install.sh /probe/files/install.ps1 /probe/files/linux-amd64 /probe/files/linux-arm64 /probe/files/windows-amd64 /probe/files/windows-arm64
+		handle @tools {
+			header Cache-Control "no-store"
+			header Content-Type application/octet-stream
+			uri strip_prefix /probe/files
+			root * /opt/nezha/dist
+			file_server
+		}
+		handle /probe/* {
+			respond 404
+		}
+		handle /enroll.js {
+			file_server
+		}
+		handle /enroll.css {
+			file_server
+		}
+
+		handle @icon {
+			rewrite * /mark.svg
+			file_server
+		}
+		handle @static {
+			file_server
+		}
+		handle @dash {
+			rewrite * /admin.html
+			file_server
+		}
+		handle {
+			reverse_proxy 127.0.0.1:8008 {
+				header_up X-Forwarded-Proto https
+				header_up X-Real-IP {http.request.header.Cf-Connecting-Ip}
+			}
+		}
+	}
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Orbit Web
+After=nezha-dashboard.service
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/nezha
+ExecStart=/opt/nezha/caddy run --config /opt/nezha/Caddyfile
+Restart=on-failure
+NoNewPrivileges=true
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target

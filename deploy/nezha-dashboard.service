@@ -1,0 +1,15 @@
+[Unit]
+Description=Nezha Dashboard
+After=network.target
+[Service]
+User=nezha
+WorkingDirectory=/opt/nezha
+ExecStart=/opt/nezha/dashboard
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/nezha/data
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target

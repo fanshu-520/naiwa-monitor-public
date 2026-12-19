@@ -1,0 +1,34 @@
+[Unit]
+Description=Naiwa telemetry enrollment
+After=nezha-dashboard.service
+Wants=nezha-dashboard.service
+[Service]
+DynamicUser=yes
+StateDirectory=naiwa-join
+StateDirectoryMode=0700
+RuntimeDirectory=naiwa-join
+RuntimeDirectoryMode=0755
+WorkingDirectory=/var/lib/naiwa-join
+# Use a private systemd drop-in to opt in. An empty ID list publishes nothing.
+Environment="NAIWA_PUBLIC_IDS="
+Environment="NAIWA_PUBLIC_USAGE=0"
+Environment="NAIWA_SYNC_NAMES=0"
+LoadCredential=master:/opt/nezha/join.secret
+LoadCredential=naming:/opt/nezha/naming.token
+ExecStart=/opt/nezha/naiwa-join
+UMask=0077
+Restart=on-failure
+RestartSec=5
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=Cloudflare Tunnel for Orbit
+After=network-online.target nezha-orbit.service
+[Service]
+DynamicUser=true
+LoadCredential=token:/opt/nezha/tunnel.token
+ExecStart=/opt/nezha/cloudflared tunnel --no-autoupdate --metrics 127.0.0.1:18441 run --token-file ${CREDENTIALS_DIRECTORY}/token
+Restart=always
+RestartSec=5
+ProtectHome=true
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target

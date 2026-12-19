@@ -1,0 +1,28 @@
+[Unit]
+Description=Naiwa public status snapshot
+After=nezha-dashboard.service
+Wants=nezha-dashboard.service
+
+[Service]
+DynamicUser=yes
+RuntimeDirectory=naiwa-public
+RuntimeDirectoryMode=0755
+UMask=0022
+LoadCredential=read:/opt/nezha/overview.readonly
+ExecStart=/opt/nezha/naiwa-public
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target
